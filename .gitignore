@@ -1,1 +1,18 @@
 .idea/
+
+### Node ###
+node_modules/
+*.log
+
+### VitePress ###
+# scripts/sync-zh.mjs 生成的站点源文件（由 src/ 和 i18n/zh/ 组装）
+/site/
+# scripts/generate.mjs 生成的配置
+/.vitepress/generated/
+/.vitepress/dist/
+/.vitepress/cache/
+/.vitepress/.temp/
+/.vitepress/node_modules/
+
+### Cloudflare Wrangler ###
+.wrangler/
