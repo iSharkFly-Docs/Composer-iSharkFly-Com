@@ -1,0 +1,154 @@
+[
+  {
+    "text": "Book",
+    "items": [
+      {
+        "text": "Introduction",
+        "link": "/00-intro"
+      },
+      {
+        "text": "Basic usage",
+        "link": "/01-basic-usage"
+      },
+      {
+        "text": "Libraries",
+        "link": "/02-libraries"
+      },
+      {
+        "text": "Command-line interface / Commands",
+        "link": "/03-cli"
+      },
+      {
+        "text": "The composer.json schema",
+        "link": "/04-schema"
+      },
+      {
+        "text": "Repositories",
+        "link": "/05-repositories"
+      },
+      {
+        "text": "Config",
+        "link": "/06-config"
+      },
+      {
+        "text": "Runtime Composer utilities",
+        "link": "/07-runtime"
+      },
+      {
+        "text": "Community",
+        "link": "/08-community"
+      }
+    ]
+  },
+  {
+    "text": "Articles",
+    "items": [
+      {
+        "text": "Aliases",
+        "link": "/articles/aliases"
+      },
+      {
+        "text": "Authentication for privately hosted packages and repositories",
+        "link": "/articles/authentication-for-private-packages"
+      },
+      {
+        "text": "Autoloader optimization",
+        "link": "/articles/autoloader-optimization"
+      },
+      {
+        "text": "Caching Composer dependencies",
+        "link": "/articles/caching"
+      },
+      {
+        "text": "Composer platform dependencies",
+        "link": "/articles/composer-platform-dependencies"
+      },
+      {
+        "text": "Setting up and using custom installers",
+        "link": "/articles/custom-installers"
+      },
+      {
+        "text": "Handling private packages",
+        "link": "/articles/handling-private-packages"
+      },
+      {
+        "text": "Setting up and using plugins",
+        "link": "/articles/plugins"
+      },
+      {
+        "text": "Repository priorities",
+        "link": "/articles/repository-priorities"
+      },
+      {
+        "text": "Resolving merge conflicts",
+        "link": "/articles/resolving-merge-conflicts"
+      },
+      {
+        "text": "Scripts",
+        "link": "/articles/scripts"
+      },
+      {
+        "text": "Troubleshooting",
+        "link": "/articles/troubleshooting"
+      },
+      {
+        "text": "Vendor binaries and the vendor/bin directory",
+        "link": "/articles/vendor-binaries"
+      },
+      {
+        "text": "Versions and constraints",
+        "link": "/articles/versions"
+      }
+    ]
+  },
+  {
+    "text": "FAQs",
+    "items": [
+      {
+        "text": "How do I install a package to a custom path for my framework?",
+        "link": "/faqs/how-do-i-install-a-package-to-a-custom-path-for-my-framework"
+      },
+      {
+        "text": "How do I install Composer programmatically?",
+        "link": "/faqs/how-to-install-composer-programmatically"
+      },
+      {
+        "text": "How do I install untrusted packages safely? Is it safe to run Composer as superuser or root?",
+        "link": "/faqs/how-to-install-untrusted-packages-safely"
+      },
+      {
+        "text": "How to use Composer behind a proxy",
+        "link": "/faqs/how-to-use-composer-behind-a-proxy"
+      },
+      {
+        "text": "Should I commit the dependencies in my vendor directory?",
+        "link": "/faqs/should-i-commit-the-dependencies-in-my-vendor-directory"
+      },
+      {
+        "text": "Which version numbering system does Composer itself use?",
+        "link": "/faqs/which-version-numbering-system-does-composer-itself-use"
+      },
+      {
+        "text": "Why are unbound version constraints a bad idea?",
+        "link": "/faqs/why-are-unbound-version-constraints-a-bad-idea"
+      },
+      {
+        "text": "Why are version constraints combining comparisons and wildcards a bad idea?",
+        "link": "/faqs/why-are-version-constraints-combining-comparisons-and-wildcards-a-bad-idea"
+      },
+      {
+        "text": "Why can't Composer load repositories recursively?",
+        "link": "/faqs/why-cant-composer-load-repositories-recursively"
+      }
+    ]
+  },
+  {
+    "text": "Internals",
+    "items": [
+      {
+        "text": "Default Solver Policy",
+        "link": "/dev/DefaultPolicy"
+      }
+    ]
+  }
+]
