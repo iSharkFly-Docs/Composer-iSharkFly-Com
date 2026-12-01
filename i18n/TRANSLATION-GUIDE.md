@@ -13,6 +13,12 @@
 - `00-intro.md`、`01-basic-usage.md`、`06-config.md`、`08-community.md`
 - `faqs/`：`how-to-install-untrusted-packages-safely.md`、`should-i-commit-the-dependencies-in-my-vendor-directory.md`、`which-version-numbering-system-does-composer-itself-use.md`、`why-are-unbound-version-constraints-a-bad-idea.md`、`why-are-version-constraints-combining-comparisons-and-wildcards-a-bad-idea.md`
 
+以下页面按 2.11.3 原文全新翻译：
+
+- `07-runtime.md`、`dev/DefaultPolicy.md`
+- `articles/`：`authentication-for-private-packages.md`、`autoloader-optimization.md`、`caching.md`、`composer-platform-dependencies.md`、`handling-private-packages.md`、`repository-priorities.md`、`resolving-merge-conflicts.md`、`troubleshooting.md`、`versions.md`
+- `faqs/`：`how-to-install-composer-programmatically.md`、`how-to-use-composer-behind-a-proxy.md`
+
 以下译文仍来自早期版本的 Composer 文档（composer-doc-cn `master` 分支的 `cn-introduction/` 目录），内容和章节结构与当前英文原文有较大差异，需要按 `src/` 中的原文重新翻译：
 
 - `02-libraries.md`、`03-cli.md`、`04-schema.md`、`05-repositories.md`

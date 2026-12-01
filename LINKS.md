@@ -17,6 +17,7 @@
 | TypeScript | https://typescript.ossez.com/                      | TypeScript 相关技术文档和手册        |
 | Mumps | https://mumps.sharkfly.com/                     | Mumps 相关技术文档和手册        |
 | Angular   | https://angular.isharkfly.com/                         | Angular 手册的在线翻译版本，从源代码中进行编译 |
+| Composer   | https://composer.isharkfly.com/                         | Composer 简体中文版本 |
 | Docsify  | https://docsify.isharkfly.com/                     | Docsify 可以快速帮你生成文档网站        |
 
 ### 后端和数据
