@@ -8,13 +8,18 @@
 
 ## 旧译文
 
-以下译文来自早期版本的 Composer 文档（原 `cn-introduction/` 目录），内容和章节结构与当前英文原文（2.11.3）有较大差异，需要按 `src/` 中的原文重新翻译：
+以下页面已按 2.11.3 原文更新（参考了 [5-say/composer-doc-cn](https://github.com/5-say/composer-doc-cn) `reload` 分支 2019 年的译文，新增内容重新翻译），标题与原文一一对应：
 
-- `00-intro.md` ~ `05-repositories.md`、`08-community.md`（原 `06-community.md`）
+- `00-intro.md`、`01-basic-usage.md`、`06-config.md`、`08-community.md`
+- `faqs/`：`how-to-install-untrusted-packages-safely.md`、`should-i-commit-the-dependencies-in-my-vendor-directory.md`、`which-version-numbering-system-does-composer-itself-use.md`、`why-are-unbound-version-constraints-a-bad-idea.md`、`why-are-version-constraints-combining-comparisons-and-wildcards-a-bad-idea.md`
+
+以下译文仍来自早期版本的 Composer 文档（composer-doc-cn `master` 分支的 `cn-introduction/` 目录），内容和章节结构与当前英文原文有较大差异，需要按 `src/` 中的原文重新翻译：
+
+- `02-libraries.md`、`03-cli.md`、`04-schema.md`、`05-repositories.md`
 - `articles/`：`aliases.md`、`custom-installers.md`、`plugins.md`、`scripts.md`、`vendor-binaries.md`
-- `faqs/`：`how-do-i-install-a-package-to-a-custom-path-for-my-framework.md`、`should-i-commit-the-dependencies-in-my-vendor-directory.md`、`why-are-version-constraints-combining-comparisons-and-wildcards-a-bad-idea.md`、`why-cant-composer-load-repositories-recursively.md`
+- `faqs/`：`how-do-i-install-a-package-to-a-custom-path-for-my-framework.md`、`why-cant-composer-load-repositories-recursively.md`
 
-构建时这些页面会输出 `anchors not aligned` 警告，重新翻译后警告即消失。
+构建时其中大部分页面会输出 `anchors not aligned` 警告，重新翻译后警告即消失。
 
 ## 术语表
 

@@ -1,223 +1,193 @@
-<a name="Basic-usage"></a>
-# 基本用法
+# 基本用法 {#basic-usage}
 
----
+## 简介 {#introduction}
 
-- [基本用法](#Basic-usage)
-  - [安装](#Installation)
-  - [`composer.json`：项目安装](#composer.json-Project-Setup)
-    - [关于 `require` Key](#The-require-Key)
-    - [包名称](#Package-Names)
-    - [包版本](#Package-Versions)
-    - [下一个重要版本（波浪号运算符）](#Next-Significant-Release)
-    - [稳定性](#Stability)
-  - [安装依赖包](#Installing-Dependencies)
-  - [`composer.lock` - 锁文件](#composer.lock-The-Lock-File)
-  - [Packagist](#Packagist)
-  - [自动加载](#Autoloading)
+为了介绍基本用法，我们将安装一个日志库 `monolog/monolog`。
+如果你还没有安装 Composer，请参考 [简介](00-intro.md) 一章。
 
----
+> **注意：** 为了简单起见，本章假定你已经完成了 Composer 的 [局部安装](00-intro.md#locally)。
 
-<a name="Installation"></a>
-## 安装
+## `composer.json`：项目设置 {#composerjson-project-setup}
 
-安装 Composer，你只需要下载 `composer.phar` 可执行文件。
+要在项目中开始使用 Composer，你只需要一个 `composer.json` 文件。
+这个文件描述了项目的依赖（dependency），也可能包含其他元数据。
+它通常应当放在项目/VCS 资源库（repository）的最顶层目录中。从技术上讲，你可以在任何地方运行 Composer，
+但如果你想把资源包（package）发布到 Packagist.org，Packagist.org 必须能在 VCS 资源库的顶层找到这个文件。
 
-```sh
-curl -sS https://getcomposer.org/installer | php
-```
+### `require` 键 {#the-require-key}
 
-详细请查看 [简介](00-intro.md) 章节。
-
-要检查 Composer 是否正常工作，只需要通过 `php` 来执行 PHAR：
-
-```sh
-php composer.phar
-```
-
-这将返回给你一个可执行的命令列表。
-
-> **注意：** 你也可以仅执行 `--check` 选项而无需下载 Composer。
-> 要获取更多的信息请使用 `--help`。
->
-> ```sh
-> curl -sS https://getcomposer.org/installer | php -- --help
-> ```
-
-<a name="composer.json-Project-Setup"></a>
-## `composer.json`：项目安装
-
-要开始在你的项目中使用 Composer，你只需要一个 `composer.json` 文件。该文件包含了项目的依赖和其它的一些元数据。
-
-这个 [JSON format](http://json.org/) 是很容易编写的。它允许你定义嵌套结构。
-
-<a name="The-require-Key"></a>
-### 关于 `require` Key
-
-第一件事情（并且往往只需要做这一件事），你需要在 `composer.json` 文件中指定 `require` key 的值。你只需要简单的告诉 Composer 你的项目需要依赖哪些包。
+你在 `composer.json` 中指定的第一样东西就是 [`require`](04-schema.md#require) 键。
+你通过它告诉 Composer，你的项目依赖哪些资源包。
 
 ```json
 {
     "require": {
-        "monolog/monolog": "1.0.*"
+        "monolog/monolog": "2.0.*"
     }
 }
 ```
 
-你可以看到， `require` 需要一个 **包名称** （例如 `monolog/monolog`） 映射到 **包版本** （例如 `1.0.*`） 的对象。
-同时你还可以声明需要开发支持特定版本的PHP和PHP扩展你的项目需要成功运行的参考（例下）
-```json
-{
-    "require" : {
-        "php" : "^5.5 || ^7.0",
-        "ext-mbstring": "*"
-    }
-}
-```
-<a name="Package-Names"></a>
-### 包名称
+如你所见，[`require`](04-schema.md#require) 接收一个对象，它把 **资源包名称**（例如 `monolog/monolog`）
+映射到 **版本约束**（version constraint，例如 `1.0.*`）。
 
-包名称由供应商名称和其项目名称构成。通常容易产生相同的项目名称，而供应商名称的存在则很好的解决了命名冲突的问题。它允许两个不同的人创建同样名为 `json` 的库，而之后它们将被命名为 `igorw/json` 和 `seldaek/json`。
+Composer 根据这些信息，在你通过 [`repositories`](04-schema.md#repositories-root-only) 键注册的资源包「资源库」中，
+或者在默认的资源包资源库 [Packagist.org](https://packagist.org) 中，搜索正确的文件集合。
+在上面的例子中，由于 `composer.json` 文件中没有注册其他资源库，
+因此假定 `monolog/monolog` 资源包注册在 Packagist.org 上。（请阅读更多 [关于 Packagist](#packagist)
+和 [关于资源库](05-repositories.md) 的内容。）
 
-这里我们需要引入 `monolog/monolog`，供应商名称与项目的名称相同，对于一个具有唯一名称的项目，我们推荐这么做。它还允许以后在同一个命名空间添加更多的相关项目。如果你维护着一个库，这将使你可以很容易的把它分离成更小的部分。
+### 资源包名称 {#package-names}
 
-<a name="Package-Versions"></a>
-### 包版本
+资源包名称由供应商（vendor）名称和项目名称组成。这两者通常是相同的——供应商名称的存在只是为了防止命名冲突。
+例如，它允许两个不同的人各自创建一个名为 `json` 的库：一个可以叫 `igorw/json`，另一个可以叫 `seldaek/json`。
 
-在前面的例子中，我们引入的 monolog 版本指定为 `1.0.*`。这表示任何从 `1.0` 开始的开发分支，它将会匹配 `1.0.0`、`1.0.2` 或者 `1.0.20`。
+请阅读更多关于 [发布资源包和资源包命名](02-libraries.md) 的内容。
+（注意，你还可以把「平台包」指定为依赖，从而要求特定版本的服务器软件。
+请参阅下文的 [平台包](#platform-packages)。）
 
-版本约束可以用几个不同的方法来指定。
+### 资源包版本约束 {#package-version-constraints}
 
-<table>
-    <thead>
-        <tr>
-            <th>名称</th><th>实例</th><th>描述</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>确切的版本号</td>
-            <td><code>1.0.2</code></td>
-            <td>你可以指定包的确切版本。</td>
-        </tr>
-        <tr>
-            <td>范围</td>
-            <td>
-                <code>&gt;=1.0</code>
-                <code>&gt;=1.0,&lt;2.0</code>
-                <code>&gt;=1.0,&lt;1.1|&gt;=1.2</code>
-            </td>
-            <td>通过使用比较操作符可以指定有效的版本范围。
-            <br />有效的运算符：<code>&gt;</code>、<code>&gt;=</code>、<code>&lt;</code>、<code>&lt;=</code>、<code>!=</code>。
-            <br />你可以定义多个范围，用逗号隔开，这将被视为一个<strong>逻辑AND</strong>处理。一个管道符号<code>|</code>将作为<strong>逻辑OR</strong>处理。
-            <br />AND 的优先级高于 OR。</td>
-        </tr>
-        <tr>
-            <td>通配符</td>
-            <td><code>1.0.*</code></td>
-            <td>你可以使用通配符<code>*</code>来指定一种模式。<code>1.0.*</code>与<code>&gt;=1.0,&lt;1.1</code>是等效的。</td>
-        </tr>
-        <tr>
-            <td>赋值运算符</td>
-            <td><code>~1.2</code></td>
-            <td>这对于遵循语义化版本号的项目非常有用。<code>~1.2</code>相当于<code>&gt;=1.2,&lt;2.0</code>。想要了解更多，请阅读下一小节。</td>
-        </tr>
-        <tr>
-            <td>插入符号</td>
-            <td><code> ^1.2.3</code></td>
-            <td>^操作符的行为很相似，但它更接近于语义，并将永远让不间断更新。例如<code>^1.2.3</code>相当于<code>&gt;=1.2.3,&lt;2.0.0</code>如没有释放到2.0应该打破向后兼容性。同时也可以使用限制版本，如<code>^0.3</code>为<code>&gt;=0.3.0,&lt;0.4.0</code>。</td>
-        </tr>
-    </tbody>
-</table>
+在我们的示例中，我们请求的是版本约束为
+[`2.0.*`](https://semver.madewithlove.com/?package=monolog%2Fmonolog&constraint=2.0.*) 的 Monolog 资源包。
+这表示 `2.0` 开发分支中的任何版本，或者大于等于 2.0 且小于 2.1 的任何版本（`>=2.0 <2.1`）。
 
-<a name="Next-Significant-Release"></a>
-### 下一个重要版本（波浪号运算符）
+请阅读 [版本](articles/versions.md) 一文，深入了解版本、版本之间的关系以及版本约束。
 
-`~` 最好用例子来解释： `~1.2` 相当于 `>=1.2,<2.0`，而 `~1.2.3` 相当于 `>=1.2.3,<1.3`。正如你所看到的这对于遵循 [语义化版本号](http://semver.org/) 的项目最有用。一个常见的用法是标记你所依赖的最低版本，像 `~1.2` （允许1.2以上的任何版本，但不包括2.0）。由于理论上直到2.0应该都没有向后兼容性问题，所以效果很好。你还会看到它的另一种用法，使用 `~` 指定最低版本，但允许版本号的最后一位数字上升。
+> **Composer 如何下载正确的文件？** 当你在 `composer.json` 中指定一个依赖时，
+> Composer 首先获取你所请求的资源包名称，并在你通过
+> [`repositories`](04-schema.md#repositories-root-only) 键注册的所有资源库中搜索它。
+> 如果你没有注册任何额外的资源库，或者在你指定的资源库中找不到该名称的资源包，
+> 它就会回退到 Packagist.org 上查找（详见 [下文](#packagist)）。
+>
+> 当 Composer 在 Packagist.org 或你指定的资源库中找到正确的资源包后，
+> 它会利用该资源包 VCS 的版本功能（即分支和标签），尝试找到与你指定的版本约束最匹配的版本。
+> 请务必阅读 [版本](articles/versions.md) 一文中关于版本和资源包解析的内容。
 
-> **注意：** 虽然 `2.0-beta.1` 严格地说是早于 `2.0`，但是，根据版本约束条件，
-> 例如 `~1.2` 却不会安装这个版本。就像前面所讲的 `~1.2` 只意味着 `.2`
-> 部分可以改变，但是 `1.` 部分是固定的。
+> **注意：** 如果你试图引入一个资源包，但 Composer 抛出了与资源包稳定性有关的错误，
+> 那么可能是你指定的版本不满足默认的最低稳定性（stability）要求。默认情况下，
+> 在 VCS 中搜索有效的资源包版本时，只会考虑稳定版本。
+>
+> 如果你试图引入资源包的 dev、alpha、beta 或 RC 版本，就可能会遇到这种情况。
+> 请在 [schema 页面](04-schema.md) 阅读关于稳定性标志和 `minimum-stability` 键的更多内容。
 
-<a name="Stability"></a>
-### 稳定性
+## 安装依赖 {#installing-dependencies}
 
-默认情况下只有稳定的发行版才会被考虑在内。如果你也想获得 RC、beta、alpha 或 dev 版本，你可以使用 [稳定标志](04-schema.md#Package-links)。你可以对所有的包做 [最小稳定性](04-schema.md#minimum-stability) 设置，而不是每个依赖逐一设置。
+要首次为项目安装已定义的依赖，你应当运行 [`update`](03-cli.md#update--u--upgrade) 命令。
 
-<a name="Installing-Dependencies"></a>
-## 安装依赖包
-
-获取定义的依赖到你的本地项目，只需要调用 `composer.phar` 运行 `install` 命令。
-
-```sh
-php composer.phar install
-```
-
-接着前面的例子，这将会找到 `monolog/monolog` 的最新版本，并将它下载到 `vendor` 目录。
-这是一个惯例把第三方的代码到一个指定的目录 `vendor`。如果是 monolog 将会创建 `vendor/monolog/monolog` 目录。
-
-> **小技巧：** 如果你正在使用Git来管理你的项目，
-> 你可能要添加 `vendor` 到你的 `.gitignore` 文件中。
-> 你不会希望将所有的代码都添加到你的版本库中。
-
-另一件事是 `install` 命令将创建一个 `composer.lock` 文件到你项目的根目录中。
-
-<a name="composer.lock-The-Lock-File"></a>
-## `composer.lock` - 锁文件
-
-在安装依赖后，Composer 将把安装时确切的版本号列表写入 `composer.lock` 文件。这将锁定该项目的特定版本。
-
-**请提交你应用程序的 `composer.lock` （包括 `composer.json`）到你的版本库中**
-
-这是非常重要的，因为 `install` 命令将会检查锁文件是否存在，如果存在，它将下载指定的版本（忽略 `composer.json` 文件中的定义）。
-
-这意味着，任何人建立项目都将下载与指定版本完全相同的依赖。你的持续集成服务器、生产环境、你团队中的其他开发人员、每件事、每个人都使用相同的依赖，从而减轻潜在的错误对部署的影响。即使你独自开发项目，在六个月内重新安装项目时，你也可以放心的继续工作，即使从那时起你的依赖已经发布了许多新的版本。
-
-如果不存在 `composer.lock` 文件，Composer 将读取 `composer.json` 并创建锁文件。
-
-这意味着如果你的依赖更新了新的版本，你将不会获得任何更新。此时要更新你的依赖版本请使用 `update` 命令。这将获取最新匹配的版本（根据你的 `composer.json` 文件）并将新版本更新进锁文件。
-
-```sh
+```shell
 php composer.phar update
 ```
 
-如果只想安装或更新一个依赖，你可以白名单它们：
+这会让 Composer 做两件事：
 
-```sh
+- 解析 `composer.json` 文件中列出的所有依赖，并把所有资源包及其确切版本写入 `composer.lock` 文件，
+  从而把项目锁定到这些特定版本。你应当把 `composer.lock` 文件提交到项目的资源库中，
+  这样参与项目的所有人都会被锁定到相同版本的依赖（下文会详细介绍）。这是 `update` 命令的主要作用。
+- 然后，它会隐式运行 [`install`](03-cli.md#install--i) 命令，把依赖的文件下载到项目中的 `vendor` 目录。
+  （`vendor` 目录是项目中存放所有第三方代码的约定位置。）在上面的示例中，
+  你最终会在 `vendor/monolog/monolog/` 中得到 Monolog 的源文件。由于 Monolog 依赖 `psr/log`，
+  该资源包的文件也会出现在 `vendor/` 中。
+
+> **提示：** 如果你的项目使用 git，你可能需要把 `vendor` 添加到 `.gitignore` 中。
+> 你肯定不希望把所有这些第三方代码都添加到受版本控制的资源库中。
+
+### 把 `composer.lock` 文件提交到版本控制 {#commit-your-composerlock-file-to-version-control}
+
+把这个文件提交到版本控制非常重要，因为它会让任何搭建该项目的人都使用与你完全相同版本的依赖。
+你的 CI 服务器、生产环境机器、团队中的其他开发人员——所有环境和所有人都运行在相同的依赖之上，
+从而降低只影响部分部署环境的 bug 出现的可能性。即使你是独自开发，六个月后重新安装项目时，
+你也可以确信所安装的依赖仍然能正常工作，哪怕这些依赖在此期间已经发布了许多新版本。
+（请参阅下文关于使用 `update` 命令的说明。）
+
+> **注意：** 库也应当提交锁文件（lock file），另请参阅：
+> [库 - 锁文件](02-libraries.md#lock-file)。
+
+### 从 `composer.lock` 安装 {#installing-from-composerlock}
+
+如果项目文件夹中已经有一个 `composer.lock` 文件，说明要么你之前运行过 `update` 命令，
+要么项目中的其他人运行过 `update` 命令并把 `composer.lock` 文件提交到了项目中（这很好）。
+
+无论哪种情况，存在 `composer.lock` 文件时运行 `install`，都会解析并安装你在 `composer.json` 中列出的所有依赖，
+但 Composer 会使用 `composer.lock` 中列出的确切版本，以确保项目中每个人的资源包版本都是一致的。
+因此，你将拥有 `composer.json` 文件所要求的全部依赖，但它们未必都是最新的可用版本
+（`composer.lock` 文件中列出的某些依赖可能在该文件创建之后发布了更新的版本）。
+这是有意为之的设计，可以确保你的项目不会因为依赖中的意外变更而出问题。
+
+因此，从 VCS 资源库拉取新的变更之后，建议运行一次 Composer `install`，
+以确保 vendor 目录与 `composer.lock` 文件保持同步。
+
+```shell
+php composer.phar install
+```
+
+Composer 默认支持可复现构建。这意味着多次运行同一命令，生成的 `vendor/` 目录中的文件
+（包括自动加载器（autoloader）文件）都是完全相同的（*时间戳除外*）。
+这对需要严格验证流程的环境特别有益，对希望以安全、可预测的方式打包 PHP 应用的 Linux 发行版也是如此。
+
+## 将依赖更新到最新版本 {#updating-dependencies-to-their-latest-versions}
+
+如上所述，`composer.lock` 文件会阻止你自动获取依赖的最新版本。要更新到最新版本，请使用
+[`update`](03-cli.md#update--u--upgrade) 命令。它会获取最新的匹配版本（根据你的 `composer.json` 文件），
+并用新版本更新锁文件。
+
+```shell
+php composer.phar update
+```
+
+> **注意：** 如果对 `composer.json` 做了可能影响依赖解析的修改之后，`composer.lock` 没有随之更新，
+> 那么执行 `install` 命令时 Composer 会显示一条警告。
+
+如果只想安装、升级或移除某一个依赖，可以把它作为参数显式列出：
+
+```shell
 php composer.phar update monolog/monolog [...]
 ```
 
-> **注意：** 对于库，并不一定建议提交锁文件
-> 请参考：[库的锁文件](02-libraries.md#Lock-file).
+## Packagist {#packagist}
 
-<a name="Packagist"></a>
-## Packagist
+[Packagist.org](https://packagist.org/) 是主要的 Composer 资源库。Composer 资源库基本上就是资源包的来源：
+一个你可以从中获取资源包的地方。Packagist 的目标是成为所有人都使用的中央资源库。
+这意味着你可以自动 `require` 那里提供的任何资源包，而无需进一步指定 Composer 应该去哪里查找该资源包。
 
-[packagist](https://packagist.org/) 是 Composer 的主要资源库。 一个 Composer 的库基本上是一个包的源：记录了可以得到包的地方。Packagist 的目标是成为大家使用库资源的中央存储平台。这意味着你可以 `require` 那里的任何包。
+访问 [Packagist.org 网站](https://packagist.org/)，你就可以浏览和搜索资源包。
 
-当你访问 [packagist](https://packagist.org/) 网站 (packagist.org)，你可以浏览和搜索资源包。
+建议所有使用 Composer 的开源项目都在 Packagist 上发布自己的资源包。
+库并不一定要在 Packagist 上才能被 Composer 使用，但发布到 Packagist 能让其他开发者更快地发现和采用它。
 
-任何支持 Composer 的开源项目应该发布自己的包在 packagist 上。虽然并不一定要发布在 packagist 上来使用 Composer，但它使我们的编程生活更加轻松。
+## 平台包 {#platform-packages}
 
-<a name="Autoloading"></a>
-## 自动加载
+Composer 提供了平台包（platform package），它们是虚拟的资源包，代表那些已经安装在系统上、
+但实际上无法由 Composer 安装的东西。这包括 PHP 本身、PHP 扩展和一些系统库。
 
-对于库的自动加载信息，Composer 生成了一个 `vendor/autoload.php` 文件。你可以简单的引入这个文件，你会得到一个免费的自动加载支持。
+* `php` 表示用户的 PHP 版本，允许你对其应用约束，例如 `^7.1`。
+  如果需要 64 位版本的 PHP，你可以 require `php-64bit` 资源包。
+
+* `hhvm` 表示 HHVM 运行时的版本，允许你对其应用约束，例如 `^2.3`。
+
+* `ext-<name>` 允许你要求 PHP 扩展（包括核心扩展）。
+  这里的版本号可能非常不一致，所以通常把约束设置为 `*` 是个好主意。
+  扩展资源包名称的一个示例是 `ext-gd`。
+
+* `lib-<name>` 允许对 PHP 所使用的库的版本进行约束。
+  可用的有：`curl`、`iconv`、`icu`、`libxml`、`openssl`、`pcre`、`uuid`、`xsl`。
+
+你可以使用 [`show --platform`](03-cli.md#show--info) 获取本地可用平台包的列表。
+
+## 自动加载 {#autoloading}
+
+对于指定了自动加载（autoloading）信息的库，Composer 会生成一个 `vendor/autoload.php` 文件。
+你只需引入这个文件，就可以开始使用这些库提供的类，无需任何额外工作：
 
 ```php
-require 'vendor/autoload.php';
-```
+require __DIR__ . '/vendor/autoload.php';
 
-这使得你可以很容易的使用第三方代码。例如：如果你的项目依赖 monolog，你就可以像这样开始使用这个类库，并且他们将被自动加载。
-
-```php
 $log = new Monolog\Logger('name');
 $log->pushHandler(new Monolog\Handler\StreamHandler('app.log', Monolog\Logger::WARNING));
-
-$log->addWarning('Foo');
+$log->warning('Foo');
 ```
 
-你可以在 `composer.json` 的 `autoload` 字段中增加自己的 autoloader。
+你甚至可以在 `composer.json` 中添加一个 [`autoload`](04-schema.md#autoload) 字段，
+把你自己的代码加入自动加载器。
 
 ```json
 {
@@ -227,21 +197,35 @@ $log->addWarning('Foo');
 }
 ```
 
-Composer 将注册一个 [PSR-4](http://www.php-fig.org/psr/psr-4/) autoloader 到 `Acme` 命名空间。
+Composer 会为 `Acme` 命名空间注册一个 [PSR-4](https://www.php-fig.org/psr/psr-4/) 自动加载器。
 
-你可以定义一个从命名空间到目录的映射。此时 `src` 会在你项目的根目录，与 `vendor` 文件夹同级。例如 `src/Foo.php` 文件应该包含 `Acme\Foo` 类。
+你定义的是从命名空间到目录的映射。`src` 目录位于项目根目录中，与 `vendor` 目录处于同一级别。
+例如，文件 `src/Foo.php` 中包含一个 `Acme\Foo` 类。
 
-添加 `autoload` 字段后，你应该再次运行 `install` 命令来生成 `vendor/autoload.php` 文件。
+添加 [`autoload`](04-schema.md#autoload) 字段之后，你必须重新运行以下命令：
 
-引用这个文件也将返回 autoloader 的实例，你可以将包含调用的返回值存储在变量中，并添加更多的命名空间。这对于在一个测试套件中自动加载类文件是非常有用的，例如。
+```shell
+php composer.phar dump-autoload
+```
+
+该命令会重新生成 `vendor/autoload.php` 文件。
+更多信息请参阅 [`dump-autoload`](03-cli.md#dump-autoload--dumpautoload) 一节。
+
+引入该文件还会返回自动加载器实例，因此你可以把 include 调用的返回值保存在变量中，并添加更多命名空间。
+例如，这在测试套件中自动加载类时很有用。
 
 ```php
-$loader = require 'vendor/autoload.php';
+$loader = require __DIR__ . '/vendor/autoload.php';
 $loader->addPsr4('Acme\\Test\\', __DIR__);
 ```
 
-除了 PSR-4 自动加载，Composer 同时支持PSR-0、classmap 和 files自动加载。详细请查看 [自动加载-参考](04-schema.md#autoload)。
+除了 PSR-4 自动加载之外，Composer 还支持 PSR-0、classmap 和 files 自动加载。
+更多信息请参阅 [`autoload`](04-schema.md#autoload) 参考。
 
-> **注意：** Composer 提供了自己的 autoloader。如果你不想使用它，你可以仅仅引入 `vendor/composer/autoload_*.php` 文件，它返回一个关联数组，你可以通过这个关联数组配置自己的 autoloader。
+另请参阅关于 [优化自动加载器](articles/autoloader-optimization.md) 的文档。
 
-&larr; [简介](00-intro.md)  |  [库（资源包）](02-libraries.md) &rarr;
+> **注意：** Composer 提供了自己的自动加载器。如果你不想使用它，
+> 可以引入 `vendor/composer/autoload_*.php` 文件，这些文件会返回关联数组，
+> 让你可以配置自己的自动加载器。
+
+&larr; [简介](00-intro.md)  |  [库](02-libraries.md) &rarr;
