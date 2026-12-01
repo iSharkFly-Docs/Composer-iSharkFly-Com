@@ -4,6 +4,7 @@
 
 - [王赛](#wangsai)
 - [东方孤思子](#dongfanggusizi)
+- [5-say](#5-say)
 
 
 <a name="wangsai"></a>
@@ -17,3 +18,9 @@
 ## 东方孤思子
 - 邮箱：qiansen1386@gmail.com
 - Github: [https://github.com/qiansen1386](https://github.com/qiansen1386)
+
+
+<a name="5-say"></a>
+## 5-say
+- Github: [https://github.com/5-say](https://github.com/5-say)
+- 中文文档原始项目：[https://github.com/5-say/composer-doc-cn](https://github.com/5-say/composer-doc-cn)
