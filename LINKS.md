@@ -24,13 +24,8 @@
 
 | 网站名称                   | URL                               | NOTE                 |
 |------------------------|-----------------------------------|----------------------|
+| Docker 手册中译在线版     | https://docker.isharkfly.com/      | 基于 Docker 容器英文手册的翻译版本                                       |
 | Apache Druid   | https://druid.isharkfly.com/      | Druid 手册的在线翻译版本      |
 | OpenSearch | https://opensearch.isharkfly.com/ | OpenSearch 手册的在线翻译版本 |
 | HAPI FHIR              | https://fhir.isharkfly.com/#/     | FHIR 相关技术文档的收集和讨论    |
 
-###  docker
-
-| 网站名称               | URL                            | NOTE                                                        |
-|--------------------|--------------------------------|-------------------------------------------------------------|
-| Docker 手册中译在线版     | https://docker.ossez.com/      | 基于 Docker 容器英文手册的翻译版本                                       |
-| Docker 手册中译 MD 在线版 | https://docker-docs.ossez.com/ | 因为 Docker 的官方手册进行了渲染，我们推荐你使用上面的链接，这个版本为 docsify 渲染版本，可能会丢格式 |
