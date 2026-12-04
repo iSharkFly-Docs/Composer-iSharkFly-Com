@@ -27,18 +27,17 @@ composer.isharkfly.com 站点源码。站点使用 [VitePress](https://vitepress
 
 ## 本地开发
 
-文档工具链安装在 `.vitepress/node_modules`（与 Jenkins 一致）：
+使用 pnpm 管理依赖（与 Jenkins 一致）：
 
 ```bash
-npm install --prefix .vitepress --no-save --no-package-lock vitepress@1.6.3 vue@3.5.13 wrangler@4.164.0
+corepack enable
+pnpm install
 
-node scripts/generate.mjs
-node scripts/sync-zh.mjs
-node .vitepress/node_modules/vitepress/bin/vitepress.js dev .     # 本地预览
-node .vitepress/node_modules/vitepress/bin/vitepress.js build .   # 构建到 .vitepress/dist
+pnpm run docs:dev      # 本地预览（先运行 generate.mjs 和 sync-zh.mjs）
+pnpm run docs:build    # 构建到 .vitepress/dist
 ```
 
-修改 `src/` 或 `i18n/zh/` 后需要重新运行 `sync-zh.mjs`。
+修改 `src/` 或 `i18n/zh/` 后需要重新运行 `pnpm run docs:prepare`（或重启 `docs:dev`）。
 
 > Windows 下请在盘符为大写的路径中运行（例如 `D:\WorkDir\...`），否则 VitePress 构建会报 `Cannot read properties of undefined (reading 'imports')`。
 
