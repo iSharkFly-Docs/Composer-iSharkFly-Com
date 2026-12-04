@@ -12,7 +12,6 @@ node_modules/
 /.vitepress/dist/
 /.vitepress/cache/
 /.vitepress/.temp/
-/.vitepress/node_modules/
 
 ### Cloudflare Wrangler ###
 .wrangler/

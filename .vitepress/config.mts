@@ -269,21 +269,6 @@ export default defineConfig({
   } as DefaultTheme.Config,
   vite: {
     build: { chunkSizeWarningLimit: 4096 },
-    plugins: [
-      {
-        // 文档工具链只安装在 .vitepress/node_modules，项目根目录没有 node_modules。
-        // SSR 构建时 site/*.md 会 import "vue" 和 "vue/server-renderer"，Vite 从 site/ 向上查找
-        // 解析不到（Jenkins 上报 "Rollup failed to resolve import"）。SSR 产物在 .vitepress/.temp/
-        // 中由 Node 运行，能从 .vitepress/node_modules 加载这些包，所以 SSR 时直接标为 external。
-        // 浏览器端构建不受影响：VitePress 已为 "vue" 配置了指向自身依赖的别名。
-        name: 'docs-tools-ssr-externals',
-        enforce: 'pre',
-        resolveId(id, _importer, options) {
-          if (options?.ssr && /^(vue|@vue\/[^/]+)(\/.*)?$/.test(id))
-            return { id, external: true };
-        },
-      },
-    ],
     resolve: {
       alias: [
         {
