@@ -8,7 +8,7 @@ pipeline {
     }
 
     tools {
-        nodejs 'NodeJS 22.14.0'
+        nodejs 'NodeJS 26.14.0'
     }
 
     environment {
